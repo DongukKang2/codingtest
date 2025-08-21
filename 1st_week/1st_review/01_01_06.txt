@@ -1,0 +1,28 @@
+01_06_review
+input = 20
+
+def find_prime_list_under_number(number):
+	prime_list = []
+	
+	for n in range(2, number+1):
+	
+		for n in range(2, n)
+			if i * i < n and n % i == 0:
+				break
+		else:
+			prime_list.append(n)
+			
+	return prime_list
+	
+result = find_prime_list_under_number(input)
+print(result)
+
+1. 정수 리스트를 만든다.
+
+2. 2부터 입력된 숫자+1까지의 반복 작업을 수행한다.
+
+3. 이때 반복되는 숫자의 범위는 2부터 숫자까지이다.
+
+4. 만일 숫자의 제곱근보다 작고 숫자로 나눴을 때 나머지가 0이라면 작업을 끝낸다.
+
+5. 그렇지 않다면 정수의 값에 추가한다.
