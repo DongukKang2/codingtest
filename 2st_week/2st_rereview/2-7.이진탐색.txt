@@ -1,0 +1,72 @@
+? 그러면 처음부터 1~100을 순차적으로 탐색하는 것보다 반씩 후보를 줄이면서
+탐색하는 게 얼마나 더 효율적일까요?
+
+한 번, 순차 탐색과 이진 탐색을 둘 다 짜보면서 비교해보겠습니다!
+우선 순차 탐색의 간단한 코드를 적어볼게요!
+1에서 16까지 오름차순으로 정렬되어 있는 배열이 있을 때,
+14를 찾는 코드입니다.
+
+finding_target = 14
+finding_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+
+def is_existing_target_number_sequential(target, array):
+    for number in array:
+        if target == number:
+            return True
+
+    return False
+
+result = is_existing_target_number_sequential(finding_target, finding_numbers)
+print(result)
+
+array를 따라가면서 target이 존재한다면 True 를 반환하고,
+끝까지 없다면 False를 반환하는 간단한 코드입니다!
+
+그러면 이번에는 위에서 말했던 이진 탐색의 방법으로 한 번 원하는 숫자를 찾아볼까요?
+
+finding_target = 14
+finding_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+
+
+def is_existing_target_number_binary(target, array):
+    current_min = 0
+    current_max = len(array) - 1
+    current_guess = (current_min + current_max) // 2
+
+    while current_min <= current_max:
+        if array[current_guess] == target:
+            return True
+        elif array[current_guess] < target:
+            current_min = current_guess + 1
+        else:
+            current_max = current_guess - 1
+        current_guess = (current_min + current_max) // 2
+
+    return False
+
+
+result = is_existing_target_number_binary(finding_target, finding_numbers)
+print(result)
+
+해결방법
+업다운 게임의 개념을 그대로 구현하면 됩니다!
+저희가 첫 번째 시도한 방법이 뭐였죠?
+바로 숫자들의 중간, 8을 시도하는 것이었습니다.
+
+만약 UP이라면? 9~16을 시도하고
+만약 DOWN이라면? 1~7을 시도하고
+만약 정답이라면? True를 반환하면 됩니다.
+
+그러기 위해서는 우리가 범위를 세울 때 쓰는 최솟값과 최댓값을 변수로 놓습니다.
+현재 시도하는 인덱스 또한 변수로 잡습니다.
+
+그리고 시도했을 때 target 보다 작다면
+더 큰 값들을 뒤져야 하니까 최솟값에 시돗값 + 1을 대입합니다.
+
+만약 시도했을 때 target보다 크다면
+더 작은 값들을 뒤저야 하니까 최댓값에 시돗값 -1을 대입하면 됩니다.
+
+이를 최솟값<=최댓값까지 반복해야 합니다!
+왜 < 가 아니라 <= 나면 최솟값 == 최댓값인 시점까지 확인을 해야하기 때문입니다.
+
+
